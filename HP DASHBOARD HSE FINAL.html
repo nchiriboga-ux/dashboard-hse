@@ -1,0 +1,412 @@
+
+<h2 class="sr-only">Dashboard HSE Integral HP Drilling Services — Lundin Gold 2025–2026</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body,div,span,p{font-family:var(--font-sans)}
+.app{display:flex;flex-direction:column;padding:.75rem 0 1.5rem}
+/* HEADER */
+.top-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:12px;gap:12px}
+.logo-area{display:flex;align-items:center;gap:12px}
+.logo-img{width:72px;height:72px;object-fit:contain;border-radius:var(--border-radius-md);flex-shrink:0}
+.logo-divider{width:1px;height:48px;background:var(--color-border-tertiary);flex-shrink:0}
+.hdr-text .top-title{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.hdr-text .top-sub{font-size:10px;color:var(--color-text-secondary);margin-top:3px}
+.hdr-text .top-date{font-size:9px;color:var(--color-text-tertiary);margin-top:2px}
+.top-pills{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}
+.tp{font-size:10px;font-weight:500;padding:3px 9px;border-radius:3px}
+.tp-b{background:#E6F1FB;color:#0C447C}.tp-g{background:#EAF3DE;color:#27500A}
+.tp-a{background:#FAEEDA;color:#633806}.tp-t{background:#E1F5EE;color:#085041}
+.tp-p{background:#EEEDFE;color:#3C3489}
+/* TABS */
+.tab-bar{display:flex;gap:4px;margin-bottom:12px;background:var(--color-background-secondary);padding:4px;border-radius:var(--border-radius-lg);overflow-x:auto}
+.tab{flex:1;min-width:80px;padding:7px 6px;text-align:center;font-size:10px;font-weight:500;color:var(--color-text-secondary);border-radius:var(--border-radius-md);cursor:pointer;border:none;background:transparent;transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}
+.tab i{font-size:14px}
+.tab.active{background:var(--color-background-primary);color:var(--color-text-primary);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+/* SECTION HEADERS */
+.sec{display:flex;align-items:center;gap:8px;margin:16px 0 8px;padding:9px 14px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500}
+.sec i{font-size:14px}
+.s-blue{background:#E6F1FB;color:#0C447C;border-left:3px solid #185FA5}
+.s-green{background:#EAF3DE;color:#27500A;border-left:3px solid #3B6D11}
+.s-teal{background:#E1F5EE;color:#085041;border-left:3px solid #0F6E56}
+.s-purple{background:#EEEDFE;color:#3C3489;border-left:3px solid #534AB7}
+.s-amber{background:#FAEEDA;color:#633806;border-left:3px solid #BA7517}
+.s-gray{background:var(--color-background-secondary);color:var(--color-text-secondary);border-left:3px solid #888780}
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+/* KPIs */
+.kpi{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.kpi .lbl{font-size:9px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font-size:20px;font-weight:500;color:var(--color-text-primary);line-height:1.1}
+.kpi .sub{font-size:9px;color:var(--color-text-tertiary);margin-top:1px}
+.kpi .bdg{display:inline-block;font-size:9px;font-weight:500;padding:2px 6px;border-radius:2px;margin-top:3px}
+.bdr{background:#FCEBEB;color:#791F1F}.bdw{background:#FAEEDA;color:#633806}
+.bdg2{background:#EAF3DE;color:#3B6D11}.bdb{background:#E6F1FB;color:#0C447C}
+.bdt{background:#E1F5EE;color:#085041}.bdp{background:#EEEDFE;color:#3C3489}
+/* OVERVIEW AREA CARDS */
+.ov-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.ov{border-radius:var(--border-radius-lg);padding:13px;display:flex;flex-direction:column;gap:3px}
+.ov-seg{background:#E6F1FB;border:0.5px solid #85B7EB}
+.ov-amb{background:#EAF3DE;border:0.5px solid #97C459}
+.ov-sal{background:#E1F5EE;border:0.5px solid #5DCAA5}
+.ov-psi{background:#EEEDFE;border:0.5px solid #AFA9EC}
+.ov-prd{background:#FAEEDA;border:0.5px solid #FAC775}
+.ov-ic{font-size:18px;margin-bottom:2px}
+.ov-seg .ov-ic{color:#185FA5}.ov-amb .ov-ic{color:#3B6D11}.ov-sal .ov-ic{color:#0F6E56}
+.ov-psi .ov-ic{color:#534AB7}.ov-prd .ov-ic{color:#854F0B}
+.ov-area{font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:.07em}
+.ov-seg .ov-area{color:#185FA5}.ov-amb .ov-area{color:#3B6D11}.ov-sal .ov-area{color:#0F6E56}
+.ov-psi .ov-area{color:#534AB7}.ov-prd .ov-area{color:#854F0B}
+.ov-val{font-size:22px;font-weight:500;color:var(--color-text-primary);line-height:1}
+.ov-desc{font-size:9px;color:var(--color-text-secondary);line-height:1.4}
+.ov-st{font-size:9px;font-weight:500;padding:2px 7px;border-radius:2px;margin-top:3px;display:inline-block;align-self:flex-start}
+/* CARDS */
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:13px}
+.card .ct{font-size:11px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.card .cs{font-size:9px;color:var(--color-text-secondary);margin-bottom:7px}
+.leg{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:6px;font-size:9px;color:var(--color-text-secondary)}
+.li{display:flex;align-items:center;gap:3px}
+.ld{width:8px;height:8px;border-radius:1px;flex-shrink:0}
+/* HEATMAP */
+.hmap{display:grid;grid-template-columns:60px repeat(12,1fr);gap:2px;font-size:9px;margin-top:6px}
+.hmap-lbl{color:var(--color-text-secondary);padding:3px 0;display:flex;align-items:center;font-size:9px}
+.hmap-cell{border-radius:2px;padding:3px 1px;text-align:center;font-size:8px;font-weight:500;color:#fff}
+/* PROGRESS */
+.prog-row{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.prog-lbl{font-size:9px;color:var(--color-text-secondary);width:105px;flex-shrink:0;text-align:right}
+.prog-bar{flex:1;height:6px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px}
+.prog-val{font-size:9px;font-weight:500;color:var(--color-text-primary);width:36px;text-align:right;flex-shrink:0}
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:10px}
+.tbl th{font-size:9px;font-weight:500;color:var(--color-text-secondary);padding:4px 6px;text-align:right;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.tbl th:first-child{text-align:left}
+.tbl td{padding:4px 6px;text-align:right;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary)}
+.tbl td:first-child{text-align:left;color:var(--color-text-secondary);font-weight:500}
+.tbl tr:last-child td{font-weight:500;background:var(--color-background-secondary)}
+/* INSIGHTS */
+.ins-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:8px}
+.ins{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px}
+.ins .t{font-size:10px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.ins .d{font-size:10px;color:var(--color-text-secondary);line-height:1.5}
+/* DIVIDER */
+.hr{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:14px 0}
+/* ACTIVITY LIST */
+.act-list{display:flex;flex-direction:column;gap:4px}
+.act-item{display:flex;align-items:flex-start;gap:6px;font-size:9px;color:var(--color-text-secondary);line-height:1.4}
+.act-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:3px}
+/* COMPLIANCE */
+.comp-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.comp-pill{display:flex;align-items:center;gap:5px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:6px 10px;font-size:10px;color:var(--color-text-primary);flex:1;min-width:95px}
+.comp-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+/* EFFICIENCY */
+.ef-g{color:#3B6D11;font-weight:500}.ef-w{color:#854F0B;font-weight:500}.ef-r{color:#A32D2D;font-weight:500}
+.ef-best{background:#EAF3DE;color:#3B6D11;font-weight:500;border-radius:2px;padding:1px 4px;font-size:9px}
+.ef-worst{background:#FCEBEB;color:#791F1F;font-weight:500;border-radius:2px;padding:1px 4px;font-size:9px}
+</style>
+
+<div class="app">
+
+<!-- ═══ HEADER CON LOGO ═══ -->
+<div class="top-bar">
+  <div class="logo-area">
+    <img class="logo-img" src="data:image/jpeg;base64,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" alt="HP Drilling Services logo">
+    <div class="logo-divider"></div>
+    <div class="hdr-text">
+      <div class="top-title">Dashboard HSE Integral — HP Drilling Services</div>
+      <div class="top-sub">Proyecto Lundin Gold · Seguridad · Ambiente · Salud Ocupacional · Psicología · Producción</div>
+      <div class="top-date">Período: Enero 2025 – Abril 2026 · 16 meses de gestión integral</div>
+    </div>
+  </div>
+  <div class="top-pills">
+    <span class="tp tp-b">Gerencial</span>
+    <span class="tp tp-g">IESS 7/7 ✓</span>
+    <span class="tp tp-a">16 meses</span>
+    <span class="tp tp-t">5 áreas HSE</span>
+    <span class="tp tp-p">2.19M HHT</span>
+  </div>
+</div>
+
+<!-- ═══ TABS ═══ -->
+<div class="tab-bar" role="tablist">
+  <button class="tab active" onclick="showTab(0)" role="tab"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Visión General</button>
+  <button class="tab" onclick="showTab(1)" role="tab"><i class="ti ti-shield-check" aria-hidden="true"></i>Seguridad</button>
+  <button class="tab" onclick="showTab(2)" role="tab"><i class="ti ti-leaf" aria-hidden="true"></i>Ambiente</button>
+  <button class="tab" onclick="showTab(3)" role="tab"><i class="ti ti-stethoscope" aria-hidden="true"></i>Salud</button>
+  <button class="tab" onclick="showTab(4)" role="tab"><i class="ti ti-brain" aria-hidden="true"></i>Psicología</button>
+  <button class="tab" onclick="showTab(5)" role="tab"><i class="ti ti-drill" aria-hidden="true"></i>Producción</button>
+</div>
+
+<!-- ═══ TAB 0 — VISIÓN GENERAL ═══ -->
+<div class="tab-panel active" id="tp0">
+  <div class="ov-row">
+    <div class="ov ov-seg"><i class="ti ti-shield-check ov-ic" aria-hidden="true"></i><span class="ov-area">Seguridad</span><span class="ov-val">0.00</span><span class="ov-desc">Tasa accidentabilidad 2025<br>4 acc. históricas / 2.19M HHT</span><span class="ov-st bdg2">7/7 IESS = 1 ✓</span></div>
+    <div class="ov ov-amb"><i class="ti ti-leaf ov-ic" aria-hidden="true"></i><span class="ov-area">Ambiente</span><span class="ov-val">0.310</span><span class="ov-desc">m³ captados / metro perforado<br>5× ratio recirculación hídrica</span><span class="ov-st bdg2">Eficiencia hídrica óptima</span></div>
+    <div class="ov ov-sal"><i class="ti ti-stethoscope ov-ic" aria-hidden="true"></i><span class="ov-area">Salud Ocup.</span><span class="ov-val">778</span><span class="ov-desc">Atenciones médicas totales<br>7 simulacros ejecutados</span><span class="ov-st bdb">55% resp. · foco prioritario</span></div>
+    <div class="ov ov-psi"><i class="ti ti-brain ov-ic" aria-hidden="true"></i><span class="ov-area">Psicología</span><span class="ov-val">197</span><span class="ov-desc">Fichas · 100 atenciones<br>112 casos · 26 actividades</span><span class="ov-st bdp">Gestión psicosocial activa</span></div>
+    <div class="ov ov-prd"><i class="ti ti-drill ov-ic" aria-hidden="true"></i><span class="ov-area">Producción</span><span class="ov-val">104K m</span><span class="ov-desc">Metros perforados 16 meses<br>9→12 rigs · +157% crecimiento</span><span class="ov-st bdw">3.23 m / m³ productividad</span></div>
+  </div>
+  <div class="sec s-gray"><i class="ti ti-chart-bar" aria-hidden="true"></i>KPIs ejecutivos consolidados — departamento HSE</div>
+  <div class="g4">
+    <div class="kpi"><div class="lbl">HHT Lundin Gold 2025</div><div class="val">567,831</div><div class="sub">+41% vs 2024 · 262 personas</div><span class="bdg bdg2">Máximo histórico</span></div>
+    <div class="kpi"><div class="lbl">ART / Tarjetas 5 pts.</div><div class="val">50,978</div><div class="sub">2025 · 22,204 en 2026 (ene–abr)</div><span class="bdg bdb">4,248/mes prom.</span></div>
+    <div class="kpi"><div class="lbl">Agua captada total</div><div class="val">32,211</div><div class="sub">m³ · 16 meses</div><span class="bdg bdt">161,070 m³ recirc.</span></div>
+    <div class="kpi"><div class="lbl">Metros perforados</div><div class="val">103,988</div><div class="sub">m · 9→12 rigs activos</div><span class="bdg bdw">+120% en 2025</span></div>
+    <div class="kpi"><div class="lbl">Residuos peligrosos</div><div class="val">21,453</div><div class="sub">kg gestionados · 100% tratados</div><span class="bdg bdg2">LERES certificado</span></div>
+    <div class="kpi"><div class="lbl">Atenciones médicas</div><div class="val">778</div><div class="sub">514 en 2025 · 309 en 2026</div><span class="bdg bdw">77/mes 2026 ↑</span></div>
+    <div class="kpi"><div class="lbl">Fichas psicológicas</div><div class="val">197</div><div class="sub">Oct 25 – May 26 · 8 meses</div><span class="bdg bdp">+850% oct→abr</span></div>
+    <div class="kpi"><div class="lbl">Índice efic. hídrica</div><div class="val">0.310</div><div class="sub">m³/m · mejor Jun-25: 0.209</div><span class="bdg bdg2">Meta &lt;0.28</span></div>
+  </div>
+  <div class="sec s-gray" style="margin-top:14px"><i class="ti ti-traffic-lights" aria-hidden="true"></i>Semáforo de cumplimiento HSE por área</div>
+  <div class="g5" style="margin-bottom:2px">
+    <div class="card" style="text-align:center;padding:12px 8px"><div style="font-size:10px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px">Seguridad</div><div style="font-size:28px;color:#39A05A">●</div><div style="font-size:9px;color:var(--color-text-secondary);margin-top:4px">Tasa 0.00 · IESS 7/7</div><div style="font-size:9px;font-weight:500;color:#39A05A">CUMPLE</div></div>
+    <div class="card" style="text-align:center;padding:12px 8px"><div style="font-size:10px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px">Ambiente</div><div style="font-size:28px;color:#39A05A">●</div><div style="font-size:9px;color:var(--color-text-secondary);margin-top:4px">Efic. hídrica +5× recirc.</div><div style="font-size:9px;font-weight:500;color:#39A05A">CUMPLE</div></div>
+    <div class="card" style="text-align:center;padding:12px 8px"><div style="font-size:10px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px">Salud Ocup.</div><div style="font-size:28px;color:#D4A017">●</div><div style="font-size:9px;color:var(--color-text-secondary);margin-top:4px">Patol. resp. 55% · ↑ 2026</div><div style="font-size:9px;font-weight:500;color:#854F0B">ATENCIÓN</div></div>
+    <div class="card" style="text-align:center;padding:12px 8px"><div style="font-size:10px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px">Psicología</div><div style="font-size:28px;color:#39A05A">●</div><div style="font-size:9px;color:var(--color-text-secondary);margin-top:4px">Cobertura activa creciente</div><div style="font-size:9px;font-weight:500;color:#39A05A">CUMPLE</div></div>
+    <div class="card" style="text-align:center;padding:12px 8px"><div style="font-size:10px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px">Producción</div><div style="font-size:28px;color:#39A05A">●</div><div style="font-size:9px;color:var(--color-text-secondary);margin-top:4px">103,988 m · 12 rigs</div><div style="font-size:9px;font-weight:500;color:#39A05A">CUMPLE</div></div>
+  </div>
+  <div class="g2" style="margin-top:10px">
+    <div class="card"><div class="ct">Crecimiento operacional — HP Drilling · todos los proyectos</div><div class="cs">HHT anuales vs tasa de accidentabilidad 2021–2026</div><div class="leg"><div class="li"><div class="ld" style="background:#378ADD"></div>HHT (eje izq.)</div><div class="li"><div class="ld" style="background:transparent;border:2px dashed #D85A30"></div>Tasa TRIR</div></div><div style="position:relative;width:100%;height:190px"><canvas id="ov_hht" role="img" aria-label="HHT y tasa accidentabilidad 2021 a 2026"></canvas></div></div>
+    <div class="card"><div class="ct">Actividad mensual consolidada HSE</div><div class="cs">Metros perforados · ART ÷100 · Atenciones ×10 · Recirculación ÷100</div><div class="leg"><div class="li"><div class="ld" style="background:#534AB7"></div>Metros</div><div class="li"><div class="ld" style="background:#185FA5"></div>ART÷100</div><div class="li"><div class="ld" style="background:#0F6E56"></div>Aten.×10</div><div class="li"><div class="ld" style="background:#3B6D11"></div>Recirc.÷100</div></div><div style="position:relative;width:100%;height:190px"><canvas id="ov_act" role="img" aria-label="Actividad mensual consolidada HSE"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:10px"><div class="ct">Heatmap de intensidad operativa HSE — 2025</div><div class="cs">Intensidad relativa mensual por área</div><div class="hmap" id="heatmap"></div></div>
+  <div class="sec s-gray" style="margin-top:14px"><i class="ti ti-bulb" aria-hidden="true"></i>Narrativa ejecutiva — desempeño integral HSE</div>
+  <div class="ins-grid">
+    <div class="ins"><div class="t"><i class="ti ti-trending-up" aria-hidden="true" style="color:#185FA5"></i> Escala operacional ×100</div><div class="d">El personal en Lundin Gold creció de 3 personas (Ene-2023) a 304 (Abr-2026). Las HHT en HP Drilling crecieron ×20 en 5 años. El departamento HSE escaló todas sus 5 áreas proporcionalmente, demostrando capacidad de gestión robusta y adaptativa ante el crecimiento.</div></div>
+    <div class="ins"><div class="t"><i class="ti ti-shield-check" aria-hidden="true" style="color:#3B6D11"></i> 2 años sin accidentes registrables</div><div class="d">2023 y 2025 cierran con tasa 0.00 a pesar del crecimiento ×20 en HHT. La tasa histórica HP Drilling es 0.36 sobre 2.19M HHT. Los 7 indicadores IESS = 1 sin excepción. Las inspecciones 2026 duplican las de 2025 (789 vs 416/mes).</div></div>
+    <div class="ins"><div class="t"><i class="ti ti-droplet" aria-hidden="true" style="color:#0F6E56"></i> Eficiencia hídrica: 5× de retorno</div><div class="d">Por cada m³ captado se recirculan 5 m³. El índice promedio es 0.310 m³/m con el mejor registro en Jun-2025 (0.209 m³/m). La producción creció más rápido que el consumo, evidenciando mejora continua en sostenibilidad operacional.</div></div>
+  </div>
+</div>
+
+<!-- ═══ TABS 1–5: idénticos al dashboard anterior ═══ -->
+<div class="tab-panel" id="tp1">
+  <div class="sec s-blue"><i class="ti ti-shield-check" aria-hidden="true"></i>Gestión de Seguridad — tasa accidentabilidad · IESS · siniestralidad · indicadores preventivos 2021–2026</div>
+  <div class="g6">
+    <div class="kpi"><div class="lbl">Tasa 2021</div><div class="val">1.35</div><div class="sub">34,880 HHT · 1 acc.</div><span class="bdg bdw">Base histórica</span></div>
+    <div class="kpi"><div class="lbl">Tasa 2022</div><div class="val">0.60</div><div class="sub">328,488 HHT · 1 acc.</div><span class="bdg bdg2">↓ 56%</span></div>
+    <div class="kpi"><div class="lbl">Tasa 2023</div><div class="val">0.00</div><div class="sub">343,988 HHT · 0 acc.</div><span class="bdg bdg2">Cero ✓</span></div>
+    <div class="kpi"><div class="lbl">Tasa 2024</div><div class="val">1.03</div><div class="sub">466,054 HHT · 2 acc.</div><span class="bdg bdr">Repunte</span></div>
+    <div class="kpi"><div class="lbl">Tasa 2025</div><div class="val">0.00</div><div class="sub">729,860 HHT · 0 acc.</div><span class="bdg bdg2">Cero ✓</span></div>
+    <div class="kpi"><div class="lbl">Tasa 2026*</div><div class="val">0.00</div><div class="sub">290,470 HHT · 0 acc.</div><span class="bdg bdb">En curso</span></div>
+  </div>
+  <div class="g2" style="margin-top:10px">
+    <div class="card"><div class="ct">Tasa accidentabilidad histórica vs HHT</div><div class="cs">Todos los proyectos HP Drilling 2021–2026</div><div class="leg"><div class="li"><div class="ld" style="background:#378ADD"></div>HHT</div><div class="li"><div class="ld" style="background:transparent;border:2px dashed #D85A30"></div>Tasa TRIR</div></div><div style="position:relative;width:100%;height:195px"><canvas id="seg_ta" role="img" aria-label="Tasa accidentabilidad histórica"></canvas></div></div>
+    <div class="card"><div class="ct">HHT apiladas por proyecto 2021–2026</div><div class="cs">Participación de cada proyecto en el total operacional</div><div class="leg"><div class="li"><div class="ld" style="background:#534AB7"></div>Lundin Gold</div><div class="li"><div class="ld" style="background:#1D9E75"></div>Cangrej./Lumina</div><div class="li"><div class="ld" style="background:#D85A30"></div>Tierras Col.</div><div class="li"><div class="ld" style="background:#378ADD"></div>Cascabel</div><div class="li"><div class="ld" style="background:#BA7517"></div>BHP+Newcrest</div><div class="li"><div class="ld" style="background:#D4537E"></div>EMSAEC+Tand.</div></div><div style="position:relative;width:100%;height:195px"><canvas id="seg_proy" role="img" aria-label="HHT por proyecto"></canvas></div></div>
+  </div>
+  <div class="sec s-blue" style="margin-top:14px"><i class="ti ti-alert-triangle" aria-hidden="true"></i>Siniestralidad Lundin Gold · Ene 2025 – Abr 2026</div>
+  <div class="g4">
+    <div class="kpi"><div class="lbl">Incidentes totales</div><div class="val">14</div><div class="sub">8 en 2025 · 6 en 2026</div><span class="bdg bdw">100% cerrados</span></div>
+    <div class="kpi"><div class="lbl">TRIR pico</div><div class="val">1.11</div><div class="sub">Ago-2025 y Mar-2026</div><span class="bdg bdr">Perforación</span></div>
+    <div class="kpi"><div class="lbl">Lesiones</div><div class="val">7</div><div class="sub">3 en 2025 · 4 en 2026</div><span class="bdg bdr">75% mano derecha</span></div>
+    <div class="kpi"><div class="lbl">Turno crítico</div><div class="val">Tarde</div><div class="sub">57% de los incidentes</div><span class="bdg bdw">Foco supervisión</span></div>
+  </div>
+  <div class="g2" style="margin-top:10px">
+    <div class="card"><div class="ct">Incidentes por mes y TRIR 2025 vs 2026</div><div class="cs">Barras 2025 · Línea 2026 · TRIR puntual</div><div class="leg"><div class="li"><div class="ld" style="background:#378ADD"></div>2025</div><div class="li"><div class="ld" style="background:transparent;border:2px dashed #D85A30"></div>2026</div></div><div style="position:relative;width:100%;height:195px"><canvas id="seg_inc" role="img" aria-label="Incidentes 2025 vs 2026"></canvas></div></div>
+    <div class="card"><div class="ct">Distribución: área · tipo · turno</div><div class="cs">14 incidentes acumulados 2025–2026</div><div class="g2" style="gap:8px;margin-top:4px"><div><div style="font-size:9px;color:var(--color-text-secondary);margin-bottom:4px">Por área</div><div style="position:relative;width:100%;height:115px"><canvas id="seg_area" role="img" aria-label="Por área"></canvas></div></div><div><div style="font-size:9px;color:var(--color-text-secondary);margin-bottom:4px">Por tipo</div><div style="position:relative;width:100%;height:115px"><canvas id="seg_tipo" role="img" aria-label="Por tipo"></canvas></div></div></div><div style="position:relative;width:100%;height:55px;margin-top:8px"><canvas id="seg_turno" role="img" aria-label="Por turno"></canvas></div></div>
+  </div>
+  <div class="sec s-blue" style="margin-top:14px"><i class="ti ti-certificate" aria-hidden="true"></i>Indicadores IESS proactivos</div>
+  <div class="g2">
+    <div class="card"><div class="ct">Promedio mensual 2025 vs 2026</div><div class="cs">Intensidad de actividad preventiva comparada</div><div class="leg"><div class="li"><div class="ld" style="background:#185FA5"></div>2025</div><div class="li"><div class="ld" style="background:#D85A30"></div>2026</div></div><div style="position:relative;width:100%;height:185px"><canvas id="seg_iess" role="img" aria-label="IESS comparativo"></canvas></div></div>
+    <div class="card"><div class="ct">Cumplimiento 7 indicadores IESS · 2025 y 2026</div><div class="cs">Todos en valor = 1 · cumplimiento total</div>
+      <div class="comp-row"><div class="comp-pill"><div class="comp-dot" style="background:#39A05A"></div>IART <strong>= 1 ✓</strong></div><div class="comp-pill"><div class="comp-dot" style="background:#39A05A"></div>IOPAS <strong>= 1 ✓</strong></div><div class="comp-pill"><div class="comp-dot" style="background:#39A05A"></div>IDPS <strong>= 1 ✓</strong></div><div class="comp-pill"><div class="comp-dot" style="background:#39A05A"></div>IDS <strong>= 1 ✓</strong></div></div>
+      <div class="comp-row" style="margin-top:6px"><div class="comp-pill"><div class="comp-dot" style="background:#39A05A"></div>IENTS <strong>= 1 ✓</strong></div><div class="comp-pill"><div class="comp-dot" style="background:#39A05A"></div>IOSEA <strong>= 1 ✓</strong></div><div class="comp-pill"><div class="comp-dot" style="background:#39A05A"></div>ICAI <strong>= 1 ✓</strong></div></div>
+      <div style="margin-top:12px"><div style="font-size:9px;color:var(--color-text-secondary);margin-bottom:6px">Cultura de reporte — acumulado mensual</div>
+        <div class="prog-row"><span class="prog-lbl">Actos subestándar</span><div class="prog-bar"><div class="prog-fill" style="width:100%;background:#534AB7"></div></div><span class="prog-val">44→1,023</span></div>
+        <div class="prog-row"><span class="prog-lbl">Condiciones</span><div class="prog-bar"><div class="prog-fill" style="width:100%;background:#1D9E75"></div></div><span class="prog-val">240→2,461</span></div>
+        <div class="prog-row"><span class="prog-lbl">Incumplimientos</span><div class="prog-bar"><div class="prog-fill" style="width:82%;background:#BA7517"></div></div><span class="prog-val">45→956</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-panel" id="tp2">
+  <div class="sec s-green"><i class="ti ti-leaf" aria-hidden="true"></i>Gestión de Ambiente — agua · residuos · sedimentos · eventos · eficiencia hídrica 2025–2026</div>
+  <div class="g5">
+    <div class="kpi"><div class="lbl">Agua captada total</div><div class="val">32,211</div><div class="sub">m³ · 16 meses</div><span class="bdg bdg2">2,013 m³/mes</span></div>
+    <div class="kpi"><div class="lbl">Recirculación total</div><div class="val">161,070</div><div class="sub">m³ · eficiencia ×5</div><span class="bdg bdt">5.0× vs captación</span></div>
+    <div class="kpi"><div class="lbl">Residuos peligrosos</div><div class="val">21,453</div><div class="sub">kg · 100% tratados</div><span class="bdg bdg2">Gestor LERES</span></div>
+    <div class="kpi"><div class="lbl">Sedimentos perf.</div><div class="val">578 t</div><div class="sub">gestionados · 16 meses</div><span class="bdg bdg2">100% gestionados</span></div>
+    <div class="kpi"><div class="lbl">Eventos ambientales</div><div class="val">73</div><div class="sub">35 brotes · 38 influjos</div><span class="bdg bdw">Jun-25 pico (9)</span></div>
+  </div>
+  <div class="g2" style="margin-top:10px">
+    <div class="card"><div class="ct">Consumo de agua mensual</div><div class="cs">Captación · perforación · recirculación ÷10</div><div class="leg"><div class="li"><div class="ld" style="background:#185FA5"></div>Captación m³</div><div class="li"><div class="ld" style="background:#1D9E75"></div>Perforación m³</div><div class="li"><div class="ld" style="background:transparent;border:2px dashed #3B6D11"></div>Recirc.÷10</div></div><div style="position:relative;width:100%;height:200px"><canvas id="amb_agua" role="img" aria-label="Consumo de agua mensual"></canvas></div></div>
+    <div class="card"><div class="ct">Residuos peligrosos — top 5 categorías</div><div class="cs">Distribución acumulada 2025–2026 en kg</div><div class="leg"><div class="li"><div class="ld" style="background:#534AB7"></div>NE-03</div><div class="li"><div class="ld" style="background:#1D9E75"></div>NE-42</div><div class="li"><div class="ld" style="background:#D85A30"></div>NE-44</div><div class="li"><div class="ld" style="background:#378ADD"></div>NE-27</div><div class="li"><div class="ld" style="background:#BA7517"></div>Resto</div></div><div style="position:relative;width:100%;height:200px"><canvas id="amb_rp" role="img" aria-label="Residuos peligrosos"></canvas></div></div>
+  </div>
+  <div class="g2" style="margin-top:10px">
+    <div class="card"><div class="ct">Sedimentos y eventos ambientales</div><div class="cs">Sedimentos kg · brotes · influjos mensuales</div><div class="leg"><div class="li"><div class="ld" style="background:#3B6D11"></div>Sedimentos</div><div class="li"><div class="ld" style="background:#D85A30"></div>Brotes</div><div class="li"><div class="ld" style="background:#BA7517"></div>Influjos</div></div><div style="position:relative;width:100%;height:190px"><canvas id="amb_sed" role="img" aria-label="Sedimentos y eventos"></canvas></div></div>
+    <div class="card"><div class="ct">Residuos no peligrosos — composición mensual</div><div class="cs">Distribución por tipo · kg por mes</div><div class="leg"><div class="li"><div class="ld" style="background:#888780"></div>No reciclables</div><div class="li"><div class="ld" style="background:#1D9E75"></div>Orgánicos</div><div class="li"><div class="ld" style="background:#378ADD"></div>Papel</div><div class="li"><div class="ld" style="background:#534AB7"></div>Plástico</div></div><div style="position:relative;width:100%;height:190px"><canvas id="amb_rnp" role="img" aria-label="Residuos no peligrosos"></canvas></div></div>
+  </div>
+  <div class="sec s-green" style="margin-top:14px"><i class="ti ti-droplet" aria-hidden="true"></i>Eficiencia hídrica — metros perforados vs consumo</div>
+  <div class="g5">
+    <div class="kpi"><div class="lbl">Índice prom. m³/m</div><div class="val">0.310</div><div class="sub">m³ captados / metro</div><span class="bdg bdg2">Meta &lt;0.28</span></div>
+    <div class="kpi"><div class="lbl">Productividad hídrica</div><div class="val">3.23</div><div class="sub">m perforados / m³</div><span class="bdg bdt">Meta &gt;3.5</span></div>
+    <div class="kpi"><div class="lbl">Mejor mes</div><div class="val">Jun-25</div><div class="sub">0.209 m³/m · benchmark</div><span class="bdg bdg2">✓ referente</span></div>
+    <div class="kpi"><div class="lbl">Peor mes</div><div class="val">Ene-26</div><div class="sub">0.411 m³/m</div><span class="bdg bdr">Revisar arranque</span></div>
+    <div class="kpi"><div class="lbl">Ratio recirculación</div><div class="val">5.0×</div><div class="sub">Recirc. vs captación</div><span class="bdg bdg2">Sistema cerrado ✓</span></div>
+  </div>
+  <div class="card" style="margin-top:10px"><div class="ct">Metros perforados vs agua vs índice de eficiencia hídrica</div><div class="cs">Barras: metros · Azul: captación · Verde: recirc.÷10 · Naranja: índice m³/m (eje der.) · Verde=eficiente · Rojo=revisar</div><div class="leg"><div class="li"><div class="ld" style="background:#534AB7"></div>Metros (eje izq.)</div><div class="li"><div class="ld" style="background:#185FA5"></div>Captación m³</div><div class="li"><div class="ld" style="background:#3B6D11"></div>Recirc.÷10</div><div class="li"><div class="ld" style="background:#D85A30"></div>Índice m³/m</div></div><div style="position:relative;width:100%;height:225px"><canvas id="amb_ef" role="img" aria-label="Eficiencia hídrica"></canvas></div></div>
+</div>
+
+<div class="tab-panel" id="tp3">
+  <div class="sec s-teal"><i class="ti ti-stethoscope" aria-hidden="true"></i>Gestión de Salud Ocupacional — morbilidad · atenciones · simulacros 2025–2026</div>
+  <div class="g4">
+    <div class="kpi"><div class="lbl">Atenciones 2025</div><div class="val">514</div><div class="sub">prom. 43/mes</div><span class="bdg bdb">Año completo</span></div>
+    <div class="kpi"><div class="lbl">Atenciones 2026</div><div class="val">309</div><div class="sub">prom. 77/mes · ↑ +79%</div><span class="bdg bdw">Ene–Abr solamente</span></div>
+    <div class="kpi"><div class="lbl">1ª causa morbilidad</div><div class="val">Resp.</div><div class="sub">~55% de todas atenciones</div><span class="bdg bdr">Foco prioritario</span></div>
+    <div class="kpi"><div class="lbl">Simulacros ejecutados</div><div class="val">7</div><div class="sub">6 en 2025 · 1 en 2026</div><span class="bdg bdg2">Todos completados</span></div>
+  </div>
+  <div class="g2" style="margin-top:10px">
+    <div class="card"><div class="ct">Atenciones médicas 2025 vs 2026</div><div class="cs">Volumen mensual · 2026 casi duplica promedio de 2025</div><div class="leg"><div class="li"><div class="ld" style="background:#0F6E56"></div>2025</div><div class="li"><div class="ld" style="background:transparent;border:2px dashed #D85A30"></div>2026</div></div><div style="position:relative;width:100%;height:195px"><canvas id="sal_aten" role="img" aria-label="Atenciones médicas"></canvas></div></div>
+    <div class="card"><div class="ct">Distribución de morbilidad 2025+2026</div><div class="cs">778 atenciones totales · porcentaje por patología</div><div class="leg"><div class="li"><div class="ld" style="background:#0F6E56"></div>Respiratorias (427)</div><div class="li"><div class="ld" style="background:#1D9E75"></div>Músculo-esquel. (158)</div><div class="li"><div class="ld" style="background:#BA7517"></div>Gastrointest. (104)</div><div class="li"><div class="ld" style="background:#534AB7"></div>Dermatológicas (64)</div><div class="li"><div class="ld" style="background:#D85A30"></div>Otras (25)</div></div><div style="position:relative;width:100%;height:195px"><canvas id="sal_morb" role="img" aria-label="Morbilidad consolidada"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:10px"><div class="ct">Tendencia de morbilidad por categoría — Ene 2025 – Abr 2026</div><div class="cs">Comportamiento mensual de los principales grupos patológicos</div><div class="leg"><div class="li"><div class="ld" style="background:#0F6E56"></div>Respiratorias</div><div class="li"><div class="ld" style="background:#1D9E75"></div>Músculo-esquel.</div><div class="li"><div class="ld" style="background:#BA7517"></div>Gastrointestinales</div><div class="li"><div class="ld" style="background:#534AB7"></div>Dermatológicas</div><div class="li"><div class="ld" style="background:#D85A30"></div>Neurológicas</div></div><div style="position:relative;width:100%;height:200px"><canvas id="sal_trend" role="img" aria-label="Tendencia morbilidad"></canvas></div></div>
+  <div class="sec s-teal" style="margin-top:14px"><i class="ti ti-run" aria-hidden="true"></i>Simulacros ejecutados 2025–2026</div>
+  <div class="card"><div class="ct">7 simulacros · escenarios reales de campo</div><div class="cs">6 en 2025 · 1 en 2026 (ene–abr)</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><div class="act-list"><div class="act-item"><div class="act-dot" style="background:#0F6E56"></div><strong style="color:var(--color-text-primary)">Ene 2025</strong> — Politraumatismo miembro inferior + región cervical</div><div class="act-item"><div class="act-dot" style="background:#0F6E56"></div><strong style="color:var(--color-text-primary)">Mar 2025</strong> — Lesión miembro inferior y región lumbar (caída tubería)</div><div class="act-item"><div class="act-dot" style="background:#0F6E56"></div><strong style="color:var(--color-text-primary)">Abr 2025</strong> — Evacuación mordedura serpiente + aplastamiento tubería HQ</div><div class="act-item"><div class="act-dot" style="background:#1D9E75"></div><strong style="color:var(--color-text-primary)">Oct 2025</strong> — Ejercicio evacuación: motosierra extremidad superior derecha</div></div><div class="act-list"><div class="act-item"><div class="act-dot" style="background:#1D9E75"></div><strong style="color:var(--color-text-primary)">Nov 2025</strong> — Evacuación La Chonta: esguince tobillo derecho grado I</div><div class="act-item"><div class="act-dot" style="background:#5DCAA5"></div><strong style="color:var(--color-text-primary)">Feb 2026</strong> — Caída tubería PQ: afectación hombro derecho (Esguince Grado I)</div><div class="act-item" style="opacity:.5"><div class="act-dot" style="background:#888780"></div>Mar–Abr 2026 — Pendiente programar 2 simulacros adicionales</div></div></div></div>
+</div>
+
+<div class="tab-panel" id="tp4">
+  <div class="sec s-purple"><i class="ti ti-brain" aria-hidden="true"></i>Gestión de Psicología — fichas · atenciones · casos · actividades · Oct 2025 – May 2026</div>
+  <div class="g4">
+    <div class="kpi"><div class="lbl">Fichas psicológicas</div><div class="val">197</div><div class="sub">150 sup. · 41 interior · 6 Gamora</div><span class="bdg bdp">+850% oct→abr</span></div>
+    <div class="kpi"><div class="lbl">Atenciones psicol.</div><div class="val">100</div><div class="sub">prom. 13/mes · 8 meses</div><span class="bdg bdb">Cobertura continua</span></div>
+    <div class="kpi"><div class="lbl">Casos detectados</div><div class="val">112</div><div class="sub">multifactorial · 8 categorías</div><span class="bdg bdw">Estrés + Tabaco lideran</span></div>
+    <div class="kpi"><div class="lbl">Actividades ejecutadas</div><div class="val">26</div><div class="sub">talleres + campañas</div><span class="bdg bdg2">100% planificadas</span></div>
+  </div>
+  <div class="g2" style="margin-top:10px">
+    <div class="card"><div class="ct">Fichas y atenciones por mes y ubicación</div><div class="cs">Oct 2025 – May 2026 · crecimiento sostenido de cobertura</div><div class="leg"><div class="li"><div class="ld" style="background:#534AB7"></div>Superficie</div><div class="li"><div class="ld" style="background:#7F77DD"></div>Interior</div><div class="li"><div class="ld" style="background:#AFA9EC"></div>Gamora</div><div class="li"><div class="ld" style="background:transparent;border:2px dashed #D85A30"></div>Atenciones</div></div><div style="position:relative;width:100%;height:200px"><canvas id="psi_fichas" role="img" aria-label="Fichas y atenciones psicológicas"></canvas></div></div>
+    <div class="card"><div class="ct">Casos detectados por tipo</div><div class="cs">Distribución acumulada 112 casos</div><div class="leg"><div class="li"><div class="ld" style="background:#534AB7"></div>Estrés (33)</div><div class="li"><div class="ld" style="background:#1D9E75"></div>Tabaco (32)</div><div class="li"><div class="ld" style="background:#D85A30"></div>Familiar (19)</div><div class="li"><div class="ld" style="background:#378ADD"></div>Alcohol (11)</div><div class="li"><div class="ld" style="background:#BA7517"></div>Ansiedad+Fatiga (9)</div><div class="li"><div class="ld" style="background:#D4537E"></div>Conflictos (8)</div></div><div style="position:relative;width:100%;height:200px"><canvas id="psi_casos" role="img" aria-label="Casos psicológicos por tipo"></canvas></div></div>
+  </div>
+  <div class="g2" style="margin-top:10px">
+    <div class="card"><div class="ct">Evolución mensual de casos por categoría</div><div class="cs">Oct 2025 – May 2026</div><div class="leg"><div class="li"><div class="ld" style="background:#534AB7"></div>Estrés</div><div class="li"><div class="ld" style="background:#1D9E75"></div>Tabaco</div><div class="li"><div class="ld" style="background:#D85A30"></div>Familiar</div><div class="li"><div class="ld" style="background:#378ADD"></div>Alcohol</div><div class="li"><div class="ld" style="background:#BA7517"></div>Conflictos</div></div><div style="position:relative;width:100%;height:195px"><canvas id="psi_trend" role="img" aria-label="Tendencia casos psicológicos"></canvas></div></div>
+    <div class="card"><div class="ct">Actividades ejecutadas · Nov 2025 – May 2026</div><div class="cs">26 intervenciones grupales y campañas</div><div class="act-list" style="margin-top:6px"><div class="act-item"><div class="act-dot" style="background:#534AB7"></div><strong style="color:var(--color-text-primary)">Nov 2025</strong> — Habilidades de comunicación en plataformas</div><div class="act-item"><div class="act-dot" style="background:#534AB7"></div><strong style="color:var(--color-text-primary)">Dic 2025</strong> — Prevención de riesgos psicosociales en épocas festivas</div><div class="act-item"><div class="act-dot" style="background:#7F77DD"></div><strong style="color:var(--color-text-primary)">Ene 2026</strong> — "Reconocer cuando necesito ayuda" + Difusión del servicio</div><div class="act-item"><div class="act-dot" style="background:#7F77DD"></div><strong style="color:var(--color-text-primary)">Feb 2026</strong> — Asperger · Día del Médico · Actividad recreativa</div><div class="act-item"><div class="act-dot" style="background:#7F77DD"></div><strong style="color:var(--color-text-primary)">Mar 2026</strong> — Autolesión · Día de la Mujer · Felicidad · Sínd. Down · Bipolaridad</div><div class="act-item"><div class="act-dot" style="background:#AFA9EC"></div><strong style="color:var(--color-text-primary)">Abr 2026</strong> — Autismo · Burnout · Pausas activas · Día SST mundial</div><div class="act-item"><div class="act-dot" style="background:#AFA9EC"></div><strong style="color:var(--color-text-primary)">May 2026</strong> — Día del Trabajador · Día de la Madre · Regla 5 puntos conducción</div></div></div>
+  </div>
+</div>
+
+<div class="tab-panel" id="tp5">
+  <div class="sec s-amber"><i class="ti ti-drill" aria-hidden="true"></i>Producción y eficiencia operacional — metros perforados · rigs · eficiencia hídrica 2025–2026</div>
+  <div class="g5">
+    <div class="kpi"><div class="lbl">Total metros 2025</div><div class="val">78,363</div><div class="sub">m perforados · 9→11 rigs</div><span class="bdg bdg2">+120% ene→dic</span></div>
+    <div class="kpi"><div class="lbl">Total metros 2026</div><div class="val">25,629</div><div class="sub">m perforados ene–abr · 12 rigs</div><span class="bdg bdw">En proyección</span></div>
+    <div class="kpi"><div class="lbl">Total acumulado</div><div class="val">103,988</div><div class="sub">m · 16 meses completos</div><span class="bdg bdb">6,499 m/mes prom</span></div>
+    <div class="kpi"><div class="lbl">Mejor mes</div><div class="val">Ago-25</div><div class="sub">8,531 m · 11 rigs</div><span class="bdg bdg2">Pico productivo ✓</span></div>
+    <div class="kpi"><div class="lbl">Eficiencia hídrica</div><div class="val">0.310</div><div class="sub">m³/m · promedio 16 meses</div><span class="bdg bdg2">Meta &lt;0.28</span></div>
+  </div>
+  <div class="card" style="margin-top:10px"><div class="ct">Producción mensual y rigs activos · Ene 2025 – Abr 2026</div><div class="cs">Barras: metros perforados · Línea: rigs activos</div><div class="leg"><div class="li"><div class="ld" style="background:#BA7517"></div>Metros perforados</div><div class="li"><div class="ld" style="background:transparent;border:2px dashed #534AB7"></div>Rigs activos</div></div><div style="position:relative;width:100%;height:225px"><canvas id="prd_main" role="img" aria-label="Producción mensual y rigs"></canvas></div></div>
+  <div class="g2" style="margin-top:10px">
+    <div class="card"><div class="ct">Índice de eficiencia hídrica mensual</div><div class="cs">m³ / m · verde=eficiente · rojo=revisar · promedio 0.310</div><div class="leg"><div class="li"><div class="ld" style="background:#3B6D11"></div>Eficiente</div><div class="li"><div class="ld" style="background:#BA7517"></div>Aceptable</div><div class="li"><div class="ld" style="background:#A32D2D"></div>Revisar</div></div><div style="position:relative;width:100%;height:200px"><canvas id="prd_ef" role="img" aria-label="Índice eficiencia hídrica"></canvas></div></div>
+    <div class="card"><div class="ct">Correlación: metros perforados vs agua captada</div><div class="cs">Cada punto = un mes · 2025 vs 2026</div><div class="leg"><div class="li"><div class="ld" style="background:#534AB7"></div>2025</div><div class="li"><div class="ld" style="background:#D85A30"></div>2026</div></div><div style="position:relative;width:100%;height:200px"><canvas id="prd_disp" role="img" aria-label="Correlación metros vs agua"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:10px"><div class="ct">Tabla de eficiencia hídrica mensual</div><div class="cs">Verde = bajo promedio (eficiente) · Rojo = sobre promedio (revisar)</div><div style="overflow-x:auto;margin-top:6px"><table class="tbl"><thead><tr><th style="text-align:left">Mes</th><th>Rigs</th><th>Metros</th><th>Captac.m³</th><th>Recirc.m³</th><th>m³/m</th><th>m/m³</th><th>Estado</th></tr></thead><tbody id="efTbody"></tbody></table></div></div>
+</div>
+
+</div><!-- .app -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const dk=matchMedia('(prefers-color-scheme: dark)').matches;
+const gc=dk?'rgba(255,255,255,0.07)':'rgba(0,0,0,0.06)';
+const tc=dk?'rgba(255,255,255,0.45)':'rgba(0,0,0,0.45)';
+const sb={grid:{color:gc},ticks:{color:tc,font:{size:10}}};
+const bo={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}};
+const fmt=v=>v>=1000?(v/1000).toFixed(1)+'k':v;
+const M16=['Ene 25','Feb 25','Mar 25','Abr 25','May 25','Jun 25','Jul 25','Ago 25','Sep 25','Oct 25','Nov 25','Dic 25','Ene 26','Feb 26','Mar 26','Abr 26'];
+const metros=[3242.75,5320.15,5079.85,4990.60,6976.55,7718.14,8176.80,8531.10,7865.73,8336.27,5498.11,6623.20,6302.10,4055.22,8114.44,7157.03];
+const captacion=[1109,1427,1306,1873,2074,1614,2861,2633,2367,1994,1994,1947,2588,1306,2732,2386];
+const recirc=[5050,7470,8206,7592,12009,11833,15621,14806,12528,10920,7273,9224,7412,5480,11469,14177];
+const rigs=[9,10,10,10,10,11,11,11,11,11,11,11,11,12,12,12];
+const idxCap=metros.map((m,i)=>+(captacion[i]/m).toFixed(3));
+const idxProd=metros.map((m,i)=>+(m/captacion[i]).toFixed(3));
+const prom=0.310;
+const artM=[3263,3722,4010,3956,4052,3882,4754,4577,4704,4710,4694,4654,5457,5182,5829,5736];
+const salAtM=[21,46,49,66,58,54,55,47,45,36,36,51,60,79,91,79];
+const resp=[11,22,24,30,31,30,29,27,16,12,24,19,23,46,34,45];
+const musc=[5,9,8,12,15,10,10,4,8,9,1,13,11,17,17,9];
+const gast=[2,9,10,8,5,2,5,5,3,2,6,7,14,5,12,9];
+const derm=[2,4,3,4,4,8,4,2,3,1,2,3,9,5,13,6];
+const neur=[0,0,1,6,1,0,2,1,5,2,1,3,1,2,7,7];
+const psiM=['Oct 25','Nov 25','Dic 25','Ene 26','Feb 26','Mar 26','Abr 26','May 26'];
+const psiSup=[4,14,23,36,20,22,27,4];const psiInt=[0,3,6,8,5,8,11,0];const psiGam=[0,1,2,1,0,2,0,0];
+const psiAt=[6,8,11,19,19,16,16,5];
+const psiEstres=[0,2,5,3,2,5,15,1];const psiTab=[4,3,8,7,1,5,4,0];
+const psiFam=[5,3,2,4,1,1,3,2];const psiAlc=[0,0,4,3,0,2,2,0];const psiConf=[0,5,2,0,0,0,1,0];
+
+function showTab(n){
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===n));
+  document.querySelectorAll('.tab-panel').forEach((p,i)=>p.classList.toggle('active',i===n));
+  if(!window._cb)window._cb={};
+  if(!window._cb[n]){window._cb[n]=true;buildCharts(n);}
+}
+function mkChart(id,cfg){const c=document.getElementById(id);if(!c)return;return new Chart(c,cfg);}
+function buildCharts(t){if(t===0)bOv();else if(t===1)bSeg();else if(t===2)bAmb();else if(t===3)bSal();else if(t===4)bPsi();else if(t===5)bPrd();}
+
+function bOv(){
+  mkChart('ov_hht',{data:{labels:['2021','2022','2023','2024','2025','2026*'],datasets:[{type:'bar',data:[34880,328488,343988,466054,729860,290470],backgroundColor:['#378ADD','#378ADD','#378ADD','#378ADD','#378ADD','rgba(55,138,221,.4)'],borderRadius:3,yAxisID:'yH'},{type:'line',data:[1.35,.60,0,1.03,0,0],borderColor:'#D85A30',backgroundColor:'transparent',pointBackgroundColor:[1.35,.60,0,1.03,0,0].map(v=>v>0?'#D85A30':'#1D9E75'),pointRadius:6,borderWidth:2,borderDash:[5,3],tension:.3,yAxisID:'yT'}]},options:{...bo,scales:{x:{...sb,ticks:{...sb.ticks,autoSkip:false,maxRotation:0}},yH:{...sb,position:'left',beginAtZero:true,ticks:{...sb.ticks,callback:fmt}},yT:{...sb,position:'right',beginAtZero:true,max:2,grid:{display:false},ticks:{...sb.ticks,callback:v=>v.toFixed(2)}}}}});
+  mkChart('ov_act',{data:{labels:M16,datasets:[{type:'bar',data:metros,backgroundColor:'rgba(83,74,183,.55)',borderRadius:2,yAxisID:'yM'},{type:'line',data:artM.map(v=>Math.round(v/100)),borderColor:'#185FA5',backgroundColor:'transparent',pointRadius:2,borderWidth:1.5,tension:.4,yAxisID:'yM'},{type:'line',data:salAtM.map(v=>v*10),borderColor:'#0F6E56',backgroundColor:'transparent',pointRadius:2,borderWidth:1.5,borderDash:[4,2],tension:.4,yAxisID:'yM'},{type:'line',data:recirc.map(v=>Math.round(v/100)),borderColor:'#3B6D11',backgroundColor:'transparent',pointRadius:2,borderWidth:1.5,borderDash:[6,3],tension:.4,yAxisID:'yM'}]},options:{...bo,scales:{x:{...sb,ticks:{...sb.ticks,autoSkip:false,maxRotation:45,font:{size:9}}},yM:{...sb,beginAtZero:true,ticks:{...sb.ticks,callback:fmt}}}}});
+  const areas=['Seguridad','Ambiente','Salud','Psicología','Producción'];
+  const mH=['E','F','M','A','M','J','J','A','S','O','N','D'];
+  const hmData={Seguridad:[0,12,25,12,0,0,0,100,12,0,0,12],Ambiente:[22,28,26,37,41,48,56,52,47,39,39,38],Salud:[21,46,49,66,58,54,55,47,45,36,36,51],Psicología:[0,0,0,0,0,0,0,0,0,55,100,100],Producción:[38,62,60,58,82,90,96,100,92,98,64,78]};
+  const hm=document.getElementById('heatmap');
+  if(hm){hm.innerHTML='<div></div>'+mH.map(m=>`<div style="text-align:center;color:${tc};font-size:8px;font-weight:500;padding:2px 0">${m}</div>`).join('');areas.forEach(a=>{hm.innerHTML+=`<div class="hmap-lbl">${a}</div>`;hmData[a].forEach(v=>{const i=v/100;const r=Math.round(59+(177-59)*(1-i));const g=Math.round(109+(183-109)*(1-i));const b=Math.round(17+(210-17)*(1-i));const bg=dk?`rgba(${255-r},${255-g},${255-b},.7)`:`rgb(${r},${g},${b})`;hm.innerHTML+=`<div class="hmap-cell" style="background:${bg}">${v>0?(v>50?'●':'·'):''}</div>`;});});}
+}
+function bSeg(){
+  mkChart('seg_ta',{data:{labels:['2021','2022','2023','2024','2025','2026*'],datasets:[{type:'bar',data:[34880,328488,343988,466054,729860,290470],backgroundColor:['#378ADD','#378ADD','#378ADD','#378ADD','#378ADD','rgba(55,138,221,.4)'],borderRadius:3,yAxisID:'yH'},{type:'line',data:[1.35,.60,0,1.03,0,0],borderColor:'#D85A30',backgroundColor:'transparent',pointBackgroundColor:[1.35,.60,0,1.03,0,0].map(v=>v>0?'#D85A30':'#1D9E75'),pointRadius:6,borderWidth:2,borderDash:[5,3],tension:.3,yAxisID:'yT'}]},options:{...bo,scales:{x:{...sb,ticks:{...sb.ticks,autoSkip:false,maxRotation:0}},yH:{...sb,position:'left',beginAtZero:true,ticks:{...sb.ticks,callback:fmt}},yT:{...sb,position:'right',beginAtZero:true,max:2,grid:{display:false},ticks:{...sb.ticks,callback:v=>v.toFixed(2)}}}}});
+  mkChart('seg_proy',{type:'bar',data:{labels:['2021','2022','2023','2024','2025','2026*'],datasets:[{label:'Lundin Gold',data:[0,0,275196,401866,567831,243276],backgroundColor:'#534AB7',stack:'s'},{label:'Cangrej.',data:[0,132792,0,0,0,0],backgroundColor:'#1D9E75',stack:'s'},{label:'Tierras Col.',data:[0,50520,0,0,0,0],backgroundColor:'#D85A30',stack:'s'},{label:'Cascabel',data:[11316,50576,30808,0,0,0],backgroundColor:'#378ADD',stack:'s'},{label:'BHP+NC',data:[23564,60564,45184,0,0,0],backgroundColor:'#BA7517',stack:'s'},{label:'EMSAEC+Tand.',data:[0,0,0,64376,162629,47194],backgroundColor:'#D4537E',stack:'s'}]},options:{...bo,scales:{x:{...sb,stacked:true,ticks:{...sb.ticks,autoSkip:false,maxRotation:0}},y:{...sb,stacked:true,beginAtZero:true,ticks:{...sb.ticks,callback:fmt}}}}});
+  mkChart('seg_inc',{data:{labels:['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],datasets:[{type:'bar',data:[0,1,2,1,0,0,0,2,1,0,0,1],backgroundColor:'#378ADD',borderRadius:3,yAxisID:'y'},{type:'line',data:[0,1,4,1,null,null,null,null,null,null,null,null],borderColor:'#D85A30',backgroundColor:'transparent',pointBackgroundColor:'#D85A30',borderWidth:2,borderDash:[5,3],pointRadius:4,tension:.3,yAxisID:'y',spanGaps:false}]},options:{...bo,scales:{x:{...sb,ticks:{...sb.ticks,autoSkip:false,maxRotation:0}},y:{...sb,beginAtZero:true,max:5,ticks:{...sb.ticks,stepSize:1}}}}});
+  mkChart('seg_area',{type:'doughnut',data:{labels:['Perforación','Transporte','Logística','Helitransporte'],datasets:[{data:[5,5,3,1],backgroundColor:['#534AB7','#378ADD','#1D9E75','#BA7517'],borderWidth:2,borderColor:dk?'#1a1a1a':'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{display:false}}}});
+  mkChart('seg_tipo',{type:'doughnut',data:{labels:['Casi Inc.','Prim.Aux.','Inc.Méd.','Daño Prop.'],datasets:[{data:[6,4,3,1],backgroundColor:['#378ADD','#1D9E75','#BA7517','#D85A30'],borderWidth:2,borderColor:dk?'#1a1a1a':'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{display:false}}}});
+  mkChart('seg_turno',{type:'bar',data:{labels:['Mañana','Tarde','Noche'],datasets:[{data:[4,8,2],backgroundColor:['#1D9E75','#534AB7','#BA7517'],borderRadius:3}]},options:{...bo,indexAxis:'y',scales:{x:{...sb,beginAtZero:true,max:10,ticks:{...sb.ticks,stepSize:2}},y:{...sb,ticks:{...sb.ticks,autoSkip:false}}}}});
+  mkChart('seg_iess',{type:'bar',data:{labels:['ART/5pts','AST','Permisos','Inspecciones','Part.÷10'],datasets:[{label:'2025',data:[4248,684,313,416,302],backgroundColor:'#185FA5',borderRadius:3},{label:'2026',data:[5551,725,323,789,363],backgroundColor:'#D85A30',borderRadius:3}]},options:{...bo,scales:{x:{...sb,ticks:{...sb.ticks,autoSkip:false,font:{size:9}}},y:{...sb,beginAtZero:true,ticks:{...sb.ticks,callback:fmt}}}}});
+}
+function bAmb(){
+  const captpf=[915,1122,977,1381,1811,1604,2337,2102,1733,1665,1490,1652,2164,965,1841,1806];
+  mkChart('amb_agua',{data:{labels:M16,datasets:[{type:'bar',data:captacion,backgroundColor:'rgba(24,95,165,.65)',borderRadius:2},{type:'bar',data:captpf,backgroundColor:'rgba(29,158,117,.65)',borderRadius:2},{type:'line',data:recirc.map(v=>Math.round(v/10)),borderColor:'#3B6D11',backgroundColor:'transparent',pointRadius:2,borderWidth:1.5,borderDash:[4,2],tension:.4}]},options:{...bo,scales:{x:{...sb,ticks:{...sb.ticks,autoSkip:false,maxRotation:45,font:{size:9}}},y:{...sb,beginAtZero:true,ticks:{...sb.ticks,callback:fmt}}}}});
+  mkChart('amb_rp',{type:'doughnut',data:{labels:['NE-03','NE-42','NE-44','NE-27','Resto'],datasets:[{data:[9818,3740,3683,2011,2201],backgroundColor:['#534AB7','#1D9E75','#D85A30','#378ADD','#BA7517'],borderWidth:2,borderColor:dk?'#1a1a1a':'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{display:false}}}});
+  const brotes=[1,3,2,1,2,4,0,4,1,2,1,3,3,2,4,2];const influjos=[0,2,2,3,3,5,0,2,1,2,4,3,2,2,3,4];
+  const sedim=[20007,23295,31089,34682,34637,43480,40271,61890,40807,46646,34517,43970,27625,20856,39579,34851];
+  mkChart('amb_sed',{data:{labels:M16,datasets:[{type:'bar',data:sedim,backgroundColor:'rgba(59,109,17,.55)',borderRadius:2,yAxisID:'yS'},{type:'line',data:brotes,borderColor:'#D85A30',backgroundColor:'transparent',pointRadius:3,borderWidth:1.5,tension:.3,yAxisID:'yE'},{type:'line',data:influjos,borderColor:'#BA7517',backgroundColor:'transparent',pointRadius:3,borderWidth:1.5,borderDash:[4,2],tension:.3,yAxisID:'yE'}]},options:{...bo,scales:{x:{...sb,ticks:{...sb.ticks,autoSkip:false,maxRotation:45,font:{size:9}}},yS:{...sb,position:'left',beginAtZero:true,ticks:{...sb.ticks,callback:fmt}},yE:{...sb,position:'right',beginAtZero:true,max:8,grid:{display:false},ticks:{...sb.ticks,stepSize:2}}}}});
+  const noRecic=[2300,1459,632,4448,2595,798,5525,2953,3811,2437,2769,3476,1859,842,1884,4425];
+  const organicos=[78,39,62,95,101,94,104,117,151,134,139,148,131,95,123,176];
+  const papel=[21,24,41,52,75,76,115,60,74,82,69,85,56,51,80,94];
+  const plastico=[5,45,9,49,16,57,14,5,34,80,45,13,0,0,4,0];
+  mkChart('amb_rnp',{type:'bar',data:{labels:M16,datasets:[{data:noRecic,backgroundColor:'#888780',stack:'s'},{data:organicos,backgroundColor:'#1D9E75',stack:'s'},{data:papel,backgroundColor:'#378ADD',stack:'s'},{data:plastico,backgroundColor:'#534AB7',stack:'s'}]},options:{...bo,scales:{x:{...sb,stacked:true,ticks:{...sb.ticks,autoSkip:false,maxRotation:45,font:{size:9}}},y:{...sb,stacked:true,beginAtZero:true,ticks:{...sb.ticks,callback:fmt}}}}});
+  const efColor=idxCap.map(v=>v<prom?'rgba(59,109,17,.75)':v>0.35?'rgba(163,45,45,.75)':'rgba(186,117,23,.75)');
+  mkChart('amb_ef',{data:{labels:M16,datasets:[{type:'bar',data:metros,backgroundColor:'rgba(83,74,183,.55)',borderRadius:2,yAxisID:'yM'},{type:'line',data:captacion,borderColor:'#185FA5',backgroundColor:'transparent',pointRadius:2,borderWidth:1.5,tension:.4,yAxisID:'yA'},{type:'line',data:recirc.map(v=>Math.round(v/10)),borderColor:'#3B6D11',backgroundColor:'transparent',pointRadius:2,borderWidth:1.5,borderDash:[4,2],tension:.4,yAxisID:'yA'},{type:'line',data:idxCap,borderColor:'#D85A30',backgroundColor:'transparent',pointBackgroundColor:idxCap.map(v=>v<prom?'#3B6D11':v>0.35?'#A32D2D':'#BA7517'),pointRadius:5,borderWidth:2.5,tension:.3,yAxisID:'yI'}]},options:{...bo,scales:{x:{...sb,ticks:{...sb.ticks,autoSkip:false,maxRotation:45,font:{size:9}}},yM:{...sb,position:'left',beginAtZero:true,ticks:{...sb.ticks,callback:fmt}},yA:{...sb,position:'right',beginAtZero:true,grid:{display:false},ticks:{...sb.ticks,callback:fmt}},yI:{display:false,beginAtZero:true,max:.7}}}});
+}
+function bSal(){
+  mkChart('sal_aten',{data:{labels:['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],datasets:[{type:'bar',data:[21,46,49,66,58,54,55,47,45,36,36,51],backgroundColor:'rgba(15,110,86,.7)',borderRadius:3,yAxisID:'y'},{type:'line',data:[60,79,91,79,null,null,null,null,null,null,null,null],borderColor:'#D85A30',backgroundColor:'transparent',pointBackgroundColor:'#D85A30',borderWidth:2,borderDash:[5,3],pointRadius:5,tension:.3,yAxisID:'y',spanGaps:false}]},options:{...bo,scales:{x:{...sb,ticks:{...sb.ticks,autoSkip:false,maxRotation:0}},y:{...sb,beginAtZero:true}}}});
+  mkChart('sal_morb',{type:'doughnut',data:{labels:['Respiratorias','Músculo-esquel.','Gastrointest.','Dermatológicas','Otras'],datasets:[{data:[427,158,104,64,25],backgroundColor:['#0F6E56','#1D9E75','#BA7517','#534AB7','#D85A30'],borderWidth:2,borderColor:dk?'#1a1a1a':'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{display:false}}}});
+  mkChart('sal_trend',{type:'line',data:{labels:M16,datasets:[{data:resp,borderColor:'#0F6E56',backgroundColor:'rgba(15,110,86,.08)',fill:true,pointRadius:2,borderWidth:2,tension:.4},{data:musc,borderColor:'#1D9E75',backgroundColor:'transparent',pointRadius:2,borderWidth:1.5,tension:.4},{data:gast,borderColor:'#BA7517',backgroundColor:'transparent',pointRadius:2,borderWidth:1.5,borderDash:[4,2],tension:.4},{data:derm,borderColor:'#534AB7',backgroundColor:'transparent',pointRadius:2,borderWidth:1.5,borderDash:[6,3],tension:.4},{data:neur,borderColor:'#D85A30',backgroundColor:'transparent',pointRadius:2,borderWidth:1.5,borderDash:[2,2],tension:.4}]},options:{...bo,scales:{x:{...sb,ticks:{...sb.ticks,autoSkip:false,maxRotation:45,font:{size:9}}},y:{...sb,beginAtZero:true}}}});
+}
+function bPsi(){
+  mkChart('psi_fichas',{data:{labels:psiM,datasets:[{type:'bar',data:psiSup,backgroundColor:'rgba(83,74,183,.75)',borderRadius:3,stack:'f'},{type:'bar',data:psiInt,backgroundColor:'rgba(127,119,221,.75)',borderRadius:3,stack:'f'},{type:'bar',data:psiGam,backgroundColor:'rgba(175,169,236,.75)',borderRadius:3,stack:'f'},{type:'line',data:psiAt,borderColor:'#D85A30',backgroundColor:'transparent',pointBackgroundColor:'#D85A30',pointRadius:5,borderWidth:2,borderDash:[5,3]}]},options:{...bo,scales:{x:{...sb,stacked:true,ticks:{...sb.ticks,autoSkip:false,maxRotation:0,font:{size:9}}},y:{...sb,stacked:true,beginAtZero:true}}}});
+  mkChart('psi_casos',{type:'doughnut',data:{labels:['Estrés (33)','Tabaco (32)','Familiar (19)','Alcohol (11)','Ansied.+Fatiga (9)','Conflictos (8)'],datasets:[{data:[33,32,19,11,9,8],backgroundColor:['#534AB7','#1D9E75','#D85A30','#378ADD','#BA7517','#D4537E'],borderWidth:2,borderColor:dk?'#1a1a1a':'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{display:false}}}});
+  mkChart('psi_trend',{type:'line',data:{labels:psiM,datasets:[{data:psiEstres,borderColor:'#534AB7',backgroundColor:'rgba(83,74,183,.08)',fill:true,pointRadius:4,borderWidth:2,tension:.4},{data:psiTab,borderColor:'#1D9E75',backgroundColor:'transparent',pointRadius:3,borderWidth:1.5,tension:.4},{data:psiFam,borderColor:'#D85A30',backgroundColor:'transparent',pointRadius:3,borderWidth:1.5,tension:.4},{data:psiAlc,borderColor:'#378ADD',backgroundColor:'transparent',pointRadius:3,borderWidth:1.5,borderDash:[4,2],tension:.4},{data:psiConf,borderColor:'#BA7517',backgroundColor:'transparent',pointRadius:3,borderWidth:1.5,borderDash:[6,3],tension:.4}]},options:{...bo,scales:{x:{...sb,ticks:{...sb.ticks,autoSkip:false,maxRotation:0,font:{size:9}}},y:{...sb,beginAtZero:true}}}});
+}
+function bPrd(){
+  mkChart('prd_main',{data:{labels:M16,datasets:[{type:'bar',data:metros,backgroundColor:M16.map((_,i)=>i>=12?'rgba(186,117,23,.5)':'rgba(186,117,23,.75)'),borderRadius:3,yAxisID:'yM'},{type:'line',data:rigs,borderColor:'#534AB7',backgroundColor:'transparent',pointBackgroundColor:'#534AB7',pointRadius:4,borderWidth:2,borderDash:[5,3],tension:.2,yAxisID:'yR'}]},options:{...bo,scales:{x:{...sb,ticks:{...sb.ticks,autoSkip:false,maxRotation:45,font:{size:9}}},yM:{...sb,position:'left',beginAtZero:true,ticks:{...sb.ticks,callback:fmt}},yR:{...sb,position:'right',min:8,max:13,grid:{display:false},ticks:{...sb.ticks,stepSize:1}}}}});
+  const efColor=idxCap.map(v=>v<prom?'rgba(59,109,17,.75)':v>0.35?'rgba(163,45,45,.75)':'rgba(186,117,23,.75)');
+  mkChart('prd_ef',{type:'bar',data:{labels:M16,datasets:[{data:idxCap,backgroundColor:efColor,borderRadius:3},{type:'line',data:Array(16).fill(prom),borderColor:'rgba(136,135,128,.6)',backgroundColor:'transparent',pointRadius:0,borderWidth:1.5,borderDash:[4,3]}]},options:{...bo,scales:{x:{...sb,ticks:{...sb.ticks,autoSkip:false,maxRotation:45,font:{size:9}}},y:{...sb,beginAtZero:true,max:.5,ticks:{...sb.ticks,callback:v=>v.toFixed(2)}}}}});
+  const d25=metros.slice(0,12).map((m,i)=>({x:captacion[i],y:m}));
+  const d26=metros.slice(12).map((m,i)=>({x:captacion[i+12],y:m}));
+  mkChart('prd_disp',{type:'scatter',data:{datasets:[{data:d25,backgroundColor:'rgba(83,74,183,.7)',pointRadius:6},{data:d26,backgroundColor:'rgba(216,90,48,.7)',pointRadius:7,pointStyle:'triangle'}]},options:{...bo,scales:{x:{...sb,beginAtZero:true,ticks:{...sb.ticks,callback:fmt},title:{display:true,text:'Agua captada (m³)',color:tc,font:{size:9}}},y:{...sb,beginAtZero:true,ticks:{...sb.ticks,callback:fmt},title:{display:true,text:'Metros perforados',color:tc,font:{size:9}}}}}});
+  const tbd=document.getElementById('efTbody');
+  if(!tbd)return;
+  metros.forEach((m,i)=>{
+    const cm=idxCap[i],mp=idxProd[i];
+    const isB=cm===Math.min(...idxCap),isW=cm===Math.max(...idxCap);
+    const cC=cm<prom?'ef-g':cm>0.35?'ef-r':'ef-w';
+    const mC=mp>3.23?'ef-g':'ef-w';
+    const tag=isB?'<span class="ef-best">✓ Mejor</span>':isW?'<span class="ef-worst">! Peor</span>':cm<prom?'<span class="ef-g">Eficiente</span>':'<span class="ef-w">Aceptable</span>';
+    const mT=['Ene 25','Feb 25','Mar 25','Abr 25','May 25','Jun 25','Jul 25','Ago 25','Sep 25','Oct 25','Nov 25','Dic 25','Ene 26','Feb 26','Mar 26','Abr 26'];
+    tbd.innerHTML+=`<tr><td>${mT[i]}</td><td>${rigs[i]}</td><td>${m.toFixed(0)}</td><td>${captacion[i].toLocaleString()}</td><td>${recirc[i].toLocaleString()}</td><td class="${cC}">${cm}</td><td class="${mC}">${mp}</td><td>${tag}</td></tr>`;
+  });
+  tbd.innerHTML+=`<tr style="font-weight:500;background:var(--color-background-secondary)"><td>TOTAL/PROM.</td><td>—</td><td>103,988</td><td>32,211</td><td>161,070</td><td class="ef-g">0.310</td><td class="ef-g">3.23</td><td><span class="ef-g">Promedio</span></td></tr>`;
+}
+
+window._cb={};window._cb[0]=true;
+setTimeout(()=>bOv(),80);
+</script>
